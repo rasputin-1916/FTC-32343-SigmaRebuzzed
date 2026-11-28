@@ -75,6 +75,7 @@ public class TransferTest extends LinearOpMode {
 
             telemetry.addData("Transfer Motor Position", s_Transfer.getMotorPosition());
             telemetry.addData("Motor Setpoint", s_Transfer.getMotorSetpoint());
+            telemetry.addData("Motor Following Setpoint", s_Transfer.getFollowingMotorSetpoint());
 
             telemetry.addData("Servo Position", s_Transfer.getServoPosition());
             telemetry.addData("Servo Raw Position", s_Transfer.getRawServoPosition());

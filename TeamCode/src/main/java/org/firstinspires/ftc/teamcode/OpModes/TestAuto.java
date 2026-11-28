@@ -56,7 +56,7 @@ public class TestAuto extends LinearOpMode {
         s_Odometry = new Odometry(hardwareMap);
         s_Shooter = new Shooter(hardwareMap);
         s_Transfer = new Transfer(hardwareMap);
-        s_Turret = new Turret(hardwareMap, s_Drive);
+        s_Turret = new Turret(hardwareMap, s_Drive, s_Odometry);
         s_Intake = new Intake(hardwareMap);
         s_Clamp = new ClampServos(hardwareMap);
 

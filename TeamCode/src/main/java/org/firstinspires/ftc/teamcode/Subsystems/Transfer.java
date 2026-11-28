@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Const;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Util.MathUtil;
 import org.firstinspires.ftc.teamcode.Util.PIDController;
@@ -19,9 +20,10 @@ public class Transfer {
     private CRServo secondStage;
     private PIDController firstStageController, secondStageController;
     private AnalogInput servoPosition;
-    private double motorSetpoint, servoSetpoint;
+    private double motorSetpoint, servoSetpoint, floatingMotorSetpoint, floatingServoSetpoint;
     private double lastServoPosition, storedRotations;
     private double variablekG;
+    private double servoTimestamp, setpointTimer;
 
     public Transfer(HardwareMap hardwareMap) {
         firstStage = hardwareMap.get(DcMotorEx.class, Constants.transferConstants.transferMotorID);
@@ -120,6 +122,10 @@ public class Transfer {
         return motorSetpoint;
     }
 
+    public double getFollowingMotorSetpoint() {
+        return floatingMotorSetpoint;
+    }
+
     public boolean atMotorSetpoint() {
         return Math.abs(motorSetpoint - getMotorPosition()) < Constants.transferConstants.motorTolerance;
     }
@@ -136,6 +142,19 @@ public class Transfer {
         return Math.abs(servoSetpoint - getServoPosition()) < Constants.transferConstants.servoTolerance;
     }
 
+    public boolean aboveCurrentThreshold() {
+        return firstStage.getCurrent(CurrentUnit.AMPS) > 7.0;
+    }
+
+    public void changeRotation(boolean isUp) {
+        if (isUp) {
+            storedRotations ++;
+        } else {
+            storedRotations --;
+        }
+    }
+
+
     public void periodic() {
 
         variablekG = 0.1 * motorSetpoint;
@@ -148,9 +167,38 @@ public class Transfer {
             storedRotations++;
         }
 
+//        if (floatingMotorSetpoint < motorSetpoint) {
+//            if (System.currentTimeMillis() > setpointTimer + 75) {
+//                floatingMotorSetpoint += Math.min(0.05 * Constants.transferConstants.maxMotorPos, motorSetpoint - floatingMotorSetpoint);
+//                setpointTimer = System.currentTimeMillis();
+//            }
+//            setMotorPostition(floatingMotorSetpoint);
+//        } else {
+//            setMotorPostition(motorSetpoint);
+//            floatingMotorSetpoint = motorSetpoint;
+//        }
+
+
         lastServoPosition = (servoPosition.getVoltage() / 3.3);
 
+
+        if (aboveCurrentThreshold()) {
+            motorSetpoint = 0;
+        }
+
         setMotorPostition(motorSetpoint);
-        setServoPosition(servoSetpoint);
+
+        if (servoSetpoint == Constants.transferConstants.minServoPos) {
+            if (System.currentTimeMillis() < servoTimestamp + 1000) {
+                secondStage.setPower(-1);
+                storedRotations = 0;
+            } else {
+                secondStage.setPower(0);
+                storedRotations = 0;
+            }
+        } else {
+            setServoPosition(servoSetpoint);
+            servoTimestamp = System.currentTimeMillis();
+        }
     }
 }

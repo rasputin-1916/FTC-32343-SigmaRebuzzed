@@ -58,18 +58,20 @@ public class GamePieceQueue {
             distancelist.add(getDeadSpace());
             for (int i = booleanlist.size() - 4; i < booleanlist.size(); i++) {
                 if (booleanlist.get(i) == true) {
-                    pieceDistance = Constants.transferConstants.nectarSize;
+//                    pieceDistance = Constants.transferConstants.nectarSize;
+                    distancelist.add(Constants.transferConstants.nectarSize);
                 } else {
-                    pieceDistance = Constants.transferConstants.pollenSize;
+//                    pieceDistance = Constants.transferConstants.pollenSize;
+                    distancelist.add(Constants.transferConstants.pollenSize);
                 }
-                currentDistance += pieceDistance;
-                if (i == booleanlist.size() - 1 || booleanlist.get(i) != booleanlist.get(i + 1)) {
-                    distancelist.add(currentDistance);
-                    currentDistance = 0;
+//                currentDistance += pieceDistance;
+//                if (i == booleanlist.size() - 1 || booleanlist.get(i) != booleanlist.get(i + 1)) {
+//                    distancelist.add(currentDistance);
+//                    currentDistance = 0;
                     if (i == booleanlist.size() - 1) {
                         isFinished = true;
                     }
-                }
+//                }
             }
         }
     }

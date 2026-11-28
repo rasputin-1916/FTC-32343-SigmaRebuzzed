@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.Subsystems.Odometry;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
 
 @TeleOp(name="TurretTest", group="Teleop")
@@ -14,16 +15,19 @@ public class TurretTest extends LinearOpMode {
 
     Turret s_Turret;
     Drivetrain s_Drive;
+    Odometry s_Odometry;
     GamepadEx driver, operator;
 
     @Override
     public void runOpMode() throws InterruptedException {
 
-        s_Drive = new Drivetrain(hardwareMap);
-        s_Turret = new Turret(hardwareMap, s_Drive);
-
         driver = new GamepadEx(gamepad1);
         operator = new GamepadEx(gamepad2);
+
+        s_Drive = new Drivetrain(hardwareMap);
+        s_Odometry = new Odometry(hardwareMap);
+        s_Turret = new Turret(hardwareMap, s_Drive, s_Odometry);
+
 
         double turretSetpoint = 0;
 

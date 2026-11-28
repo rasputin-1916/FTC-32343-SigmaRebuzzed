@@ -7,10 +7,13 @@ import org.firstinspires.ftc.teamcode.Util.MathUtil;
 public class IncrementLift {
 
     private Transfer s_Transfer;
+    private CalculateShot m_Aim;
 
     private double totalPercentage, motorPercentage, servoPercentage, newTotalPercentage;
     private double percentageError, motorError, servoError;
     private double motorSetpoint, servoSetpoint;
+    private double countdown;
+    private boolean isFinished;
 
 
     public IncrementLift(Transfer s_Transfer) {

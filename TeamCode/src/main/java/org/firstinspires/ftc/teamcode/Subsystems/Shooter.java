@@ -41,7 +41,7 @@ public class Shooter {
                 Constants.shooterConstants.shooterConfigs.shooterkI,
                 Constants.shooterConstants.shooterConfigs.shooterkD);
 
-        compression.setPosition(0);
+        compression.setPosition(1);
     }
 
     public void setPower(double desiredPower) {
@@ -61,9 +61,8 @@ public class Shooter {
     public void runShooter() {
         shooterMotor.setPower(
                 Math.max(Math.min(shooterController.calculate(getVelocity(), (setpoint / 60) * 28) +
-                        calculateFF(Constants.shooterConstants.shooterkS, Constants.shooterConstants.shooterkV),
+                                calculateFF(Constants.shooterConstants.shooterConfigs.shooterkS, Constants.shooterConstants.shooterConfigs.shooterkV),
                         Constants.shooterConstants.maxSpeed), 0));
-
     }
 
     public double calculateFF(double kS, double kV) {
@@ -72,6 +71,14 @@ public class Shooter {
 
     public void setSetpoint(double newSetpoint) {
         setpoint = newSetpoint;
+    }
+
+    public double getSetpoint() {
+        return setpoint;
+    }
+
+    public boolean atSetpoint() {
+        return getSetpoint() - getRPM() < 100 && getSetpoint() - getRPM() > -50;
     }
 
     public double getCompression() {
@@ -85,11 +92,5 @@ public class Shooter {
 
     public void periodic() {
         compression.setPosition(compressionSetpoint);
-        if (Math.abs(compressionSetpoint - getCompression()) < 0.05) {
-            timestamp = System.currentTimeMillis();
-        }
-        if (System.currentTimeMillis() > timestamp + 1000) {
-            setCompression(getCompression());
-        }
     }
 }

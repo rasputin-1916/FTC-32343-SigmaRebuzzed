@@ -51,13 +51,13 @@ public class CalculateShot {
 
 
         if (robotPosition.getY() > 0) {
-            if (isRed) {
+            if (!isRed) {
                 targetPosition = Constants.targetingConstants.positiveYRedGoal;
             } else {
                 targetPosition = Constants.targetingConstants.positiveYBlueGoal;
             }
         } else {
-            if (isRed) {
+            if (!isRed) {
                 targetPosition = Constants.targetingConstants.negativeYRedGoal;
             } else {
                 targetPosition = Constants.targetingConstants.negativeYBlueGoal;
@@ -69,16 +69,28 @@ public class CalculateShot {
         distance = Math.hypot(yError, xError);
         turretAngle = (-s_Turret.wrapAngle(Math.toDegrees(Math.atan2(yError, xError))) + 90);
 
-        //y=0.0693741x^{2}+5.98592x+1542.54257 pollen
-        //0.0339231x^{2}+9.48098x+1763.02031 nectar
+
+
+        //0.1147x^{2}-2.80608x+1875.70011 - pollen
+        //0.137704x^{2}+2.64466x+1850.3107 - nectar
 
         if (isNectar) {
-            s_Shooter.setSetpoint((0.0339231 * Math.pow(distance, 2)) + (9.48098 * distance) + 1763.02031);
+            s_Shooter.setSetpoint(
+                    (0.137704 * Math.pow(distance, 2)) +
+                    (2.64466 * distance) +
+                            1850.3107);
         } else {
-            s_Shooter.setSetpoint((0.0693741 * Math.pow(distance, 2)) + (5.98592 * distance) + 1542.54257);
+            s_Shooter.setSetpoint(
+                    (0.1147 * Math.pow(distance, 2)) -
+                    (2.80608 * distance) +
+                            1875.70011);
         }
 
         s_Turret.setSetpoint(turretAngle);
+    }
+
+    public double getDistance() {
+        return distance;
     }
 
 }
